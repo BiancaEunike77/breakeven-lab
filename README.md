@@ -13,6 +13,13 @@ Memberikan pemahaman mengenai dasar pengambilan keputusan bisnis dan membantu pe
 - **Analisis Cost-Volume-Profit (CVP):** Menampilkan perhitungan Break Even Point (BEP) dan proyeksi keuntungan secara dinamis saat pemain mengubah harga jual atau biaya produksi.
 - **Arsitektur Modular (OOP & Asinkron):** Memisahkan logika pemodelan usaha dan perhitungan CVP ke dalam modul OOP di folder `lib/`, serta menangani rute aplikasi secara asinkron di folder `routes/`.
 
+## Cara Pakai
+
+1. Klik **Mainkan** untuk memulai.
+2. Pilih variabel/skenario usaha yang diinginkan, lalu klik **Mainkan**.
+3. Di halaman simulasi, isi **Nama**, **Harga jual**, **Jumlah unit**, dan **Target keuntungan** pada layar yang sama.
+4. Perhatikan informasi **Break Even Point (BEP)** yang sudah tampil sejak awal sebagai panduan—sistem menunjukkan kira-kira berapa unit yang perlu dijual dengan harga yang ditentukan agar mencapai BEP, sekaligus memantau proyeksi keuntungan sesuai input kamu.
+   
 ## Teknologi yang Digunakan
 - **Runtime:** Node.js
 - **Template Engine:** EJS
