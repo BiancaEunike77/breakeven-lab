@@ -1,0 +1,28 @@
+<h1>Hasil <%= r.pemain %>: <%= r.skenario.nama %></h1>
+<section><p class="besar <%= r.laba >= 0 ? 'untung' : 'rugi' %>"><%= r.laba >= 0 ? 'Untung ' : 'Rugi ' %><%= rp(Math.abs(r.laba)) %></p>
+<p>Skor <strong><%= r.skor %>/100</strong>. <%= r.laba >= r.targetLaba ? 'Target keuntungan tercapai.' : 'Target keuntungan belum tercapai.' %></p>
+<p>Terjual <%= r.terjual %> dari target <%= r.targetUnit %> unit (permintaan <%= demand %>, kapasitas modal <%= maks %>).</p></section>
+<section><h2>Analisis CVP pada harga <%= rp(r.harga) %></h2>
+<% if (bep.unit === null) { %><p class="rugi">Harga tidak menutup biaya variabel, sehingga titik impas tidak ada. Naikkan harga di atas <%= rp(u.biayaVariabelEfektif) %>.</p><% } else { const skala = Math.max(bep.unit, r.terjual, 1) * 1.15; %>
+<p>Margin kontribusi <%= rp(u.marginKontribusi(r.harga)) %>/unit<br>BEP <strong><%= bep.unit %> unit</strong> atau <%= rp(bep.rupiah) %><br>Untuk target laba perlu <%= perlu %> unit<br>Margin of safety <%= r.mos %>%</p>
+<div class="bar"><i style="width:<%= r.terjual / skala * 100 %>%"></i><b style="left:<%= bep.unit / skala * 100 %>%"></b></div>
+<small>Hijau: unit terjual. Garis merah: titik impas.</small><% } %></section>
+<section><h2>Bagaimana jika berubah?</h2><div class="gulir"><table><tr><th>Skenario</th><th>Unit</th><th>Laba</th></tr>
+<% sens.forEach(x => { %><tr><td><%= x.nama %></td><td><%= x.unit %></td><td class="<%= x.laba >= 0 ? 'untung' : 'rugi' %>"><%= rp(x.laba) %></td></tr><% }) %></table></div>
+<p>Saran harga dengan laba tertinggi: <strong><%= rp(opt.harga) %></strong> (<%= opt.unit %> unit, laba <%= rp(opt.laba) %>).</p></section>
+<section><h2>Riwayat keputusan</h2><div class="gulir"><table><tr><th>Harga</th><th>Laba</th><th>Rata-rata bergerak (3)</th><th>Pertumbuhan</th></tr>
+<% riwayat.forEach((x, i) => { %><tr><td><%= rp(x.harga) %></td><td><%= rp(x.laba) %></td><td><%= rp(ma[i]) %></td><td><%= growth[i] === null ? '-' : growth[i] + '%' %></td></tr><% }) %></table></div></section>
+<div class="aksi"><a class="tombol" href="/main/<%= r.skenarioId %>">Coba harga lain</a><form method="post" action="/hasil/<%= r.id %>/hapus"><button>Hapus hasil ini</button></form></div>
+<section><h2>🎖️ Lencana</h2>
+<% const l = [[r.laba > 0,'💰 Cuan pertama'],[r.laba >= r.targetLaba,'🎯 Target tembus'],[r.mos >= 30,'🛡️ Zona aman'],[r.terjual === r.targetUnit,'📦 Ludes sesuai target'],[r.skor >= 90,'👑 Juragan sejati']].filter(x => x[0]); %>
+<% l.forEach(x => { %><span class="lencana"><%= x[1] %></span><% }) %><% if (!l.length) { %><p>Belum ada lencana. Coba harga lain!</p><% } %></section>
+<% const untung = r.laba >= 0; %>
+<div class="stiker <%= untung ? 'goyang' : 'sedih' %>" aria-hidden="true"><%= untung ? '🤑' : '😭' %></div>
+<script>
+const emoji = <%- JSON.stringify(untung ? ['🎉','💰','🪙','🥳'] : ['💸','😢','📉','🌧️']) %>;
+for (let i = 0; i < 40; i++) {
+  const k = document.createElement('span'); k.className = 'konfeti'; k.textContent = emoji[i % 4];
+  k.style.left = Math.random() * 95 + 'vw'; k.style.animationDelay = Math.random() * 2 + 's';
+  document.body.append(k); setTimeout(() => k.remove(), 5000);
+}
+</script>

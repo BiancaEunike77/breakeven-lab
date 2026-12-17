@@ -1,0 +1,16 @@
+<section class="hero"><p class="emoji">🏪 💰 📈</p><h1>Jadi bos UMKM. Tentukan harga, kejar untung!</h1>
+<p>Pilih usahamu, atur strategi, dan rebut posisi teratas papan skor.</p></section>
+<div class="grid">
+<section class="stat"><p class="ikon">🏬</p><p><strong><%= skenario.length %></strong> usaha</p></section>
+<section class="stat"><p class="ikon">🎮</p><p><strong><%= total %></strong> permainan</p></section>
+<section class="stat"><p class="ikon">🏆</p><p><strong><%= top[0] ? top[0].skor : 0 %></strong> skor tertinggi</p></section></div>
+<h2>Cara main</h2><div class="grid">
+<section>1️⃣ Pilih usaha dan pelajari biayanya.</section><section>2️⃣ Tentukan harga jual dan target.</section><section>3️⃣ Lewati titik impas dan kumpulkan skor.</section></div>
+<h2>Pilih usahamu</h2><div class="grid">
+<% skenario.forEach(s => { %><section><p class="ikon"><%= {kuliner:'🍗',kerajinan:'🧶'}[s.jenis] || '📦' %></p><h2><%= s.nama %></h2>
+<p>💼 Modal <%= rp(s.modal) %><br>🏠 Biaya tetap <%= rp(s.biayaTetap) %><br>🧾 Biaya variabel <%= rp(s.biayaVariabel) %>/unit</p>
+<div class="aksi"><a class="tombol" href="/main/<%= s.id %>">▶ Mainkan</a><a href="/skenario/<%= s.id %>/edit">Ubah</a><a href="/skenario/<%= s.id %>/laporan">Unduh CSV</a>
+<form method="post" action="/skenario/<%= s.id %>/hapus" onsubmit="return confirm('Hapus skenario beserta riwayatnya?')"><button>Hapus</button></form></div></section><% }) %></div>
+<section><h2>🏆 Papan skor</h2><% if (!top.length) { %><p>Belum ada juara. Mainkan satu usaha dan jadilah yang pertama!</p><% } else { %>
+<div class="gulir"><table><tr><th>Peringkat</th><th>Pemain</th><th>Usaha</th><th>Laba</th><th>Skor</th></tr>
+<% top.forEach((t, i) => { %><tr><td><%= ['🥇','🥈','🥉'][i] || i + 1 %></td><td><a href="/hasil/<%= t.id %>"><%= t.pemain %></a></td><td><%= t.skenario.nama %></td><td><%= rp(t.laba) %></td><td><%= t.skor %></td></tr><% }) %></table></div><% } %></section>

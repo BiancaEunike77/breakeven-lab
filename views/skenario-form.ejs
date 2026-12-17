@@ -1,0 +1,8 @@
+<h1><%= s.id ? 'Ubah skenario' : 'Buat skenario' %></h1><% if (error) { %><p class="error"><%= error %></p><% } %>
+<form class="kartu" method="post" action="<%= action %>">
+<label>Nama usaha<input name="nama" required value="<%= s.nama || '' %>"></label>
+<label>Jenis<select name="jenis"><% ['kuliner','kerajinan','umum'].forEach(j => { %><option <%= s.jenis === j ? 'selected' : '' %>><%= j %></option><% }) %></select></label>
+<% [['biayaTetap','Biaya tetap (Rp)',0],['biayaVariabel','Biaya variabel per unit (Rp)',1],['modal','Modal awal (Rp)',0],['hargaPasar','Harga pasar (Rp)',1],['permintaanDasar','Permintaan pada harga pasar (unit)',1]].forEach(([n,l,m]) => { %>
+<label><%= l %><input type="number" name="<%= n %>" min="<%= m %>" max="1000000000" required value="<%= s[n] ?? '' %>"></label><% }) %>
+<label>Elastisitas harga (0.1–5)<input type="number" name="elastisitas" step="0.1" min="0.1" max="5" required value="<%= s.elastisitas || 1.5 %>"></label>
+<button>Simpan skenario</button></form>

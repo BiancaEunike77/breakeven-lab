@@ -1,0 +1,18 @@
+<h1><%= s.nama %></h1><section><p><%= u.catatan %></p>
+<p>Modal <%= rp(s.modal) %><br>Biaya tetap <%= rp(s.biayaTetap) %><br>Biaya variabel efektif <%= rp(u.biayaVariabelEfektif) %>/unit<br>Harga pasar <%= rp(s.hargaPasar) %>, permintaan sekitar <%= s.permintaanDasar %> unit</p>
+<p>Harga lebih mahal membuat permintaan turun. Produksi juga dibatasi modal.</p></section>
+<% if (error) { %><p class="error"><%= error %></p><% } %>
+<form class="kartu" method="post">
+<label>Nama pemain<input name="pemain" required maxlength="40" value="<%= input.pemain || '' %>"></label>
+<% [['harga','Harga jual per unit (Rp)'],['targetUnit','Target penjualan (unit)'],['targetLaba','Target keuntungan (Rp)']].forEach(([n,l]) => { %>
+<label><%= l %><input type="number" name="<%= n %>" min="1" max="100000000" required value="<%= input[n] || '' %>"></label><% }) %>
+<button>Jalankan usaha</button></form>
+<script>
+const vc = <%= u.biayaVariabelEfektif %>, fc = <%= s.biayaTetap %>, el = document.querySelector('[name=harga]');
+const info = document.createElement('p'); info.className = 'live'; info.textContent = '💡 Ketik harga untuk melihat titik impas.';
+el.parentElement.after(info);
+el.addEventListener('input', () => {
+  const mk = el.value - vc;
+  info.textContent = mk > 0 ? `💡 Margin Rp${mk.toLocaleString('id-ID')}/unit, BEP ${Math.ceil(fc / mk).toLocaleString('id-ID')} unit` : '⚠️ Harga belum menutup biaya variabel.';
+});
+</script>

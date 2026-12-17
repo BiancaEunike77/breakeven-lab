@@ -1,0 +1,29 @@
+*{box-sizing:border-box}body{margin:0;background:#eef4f3;color:#14324a;font:16px/1.5 Verdana,sans-serif}
+header{background:#14324a;padding:14px 20px;border-bottom:5px solid #ffd24a}header a{color:#fff;margin-right:20px}
+main{max-width:860px;margin:auto;padding:20px}h1,h2{font-family:Georgia,serif;line-height:1.2}
+section,form.kartu{background:#fff;padding:18px;margin-bottom:16px;border-radius:8px}
+label{display:block;margin-bottom:12px}input,select{display:block;width:100%;padding:9px;font:inherit}
+button,.tombol{background:#ffd24a;color:#14324a;border:0;padding:9px 16px;border-radius:5px;font:bold 14px Verdana;cursor:pointer;text-decoration:none}
+.aksi{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.gulir{overflow-x:auto}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px;border-bottom:1px solid #d5e0df}
+.untung{color:#0f7b5f}.rugi,.error{color:#b3362c}.besar{font-size:34px;font-weight:bold;margin:4px 0}
+.bar{position:relative;height:16px;background:#d5e0df;margin:8px 0}.bar i{display:block;height:100%;background:#0f7b5f}.bar b{position:absolute;top:-4px;width:3px;height:24px;background:#b3362c}
+body{background:#eef4f3 radial-gradient(#b9d8d2 1.5px,transparent 1.5px) 0 0/22px 22px}
+header{background:linear-gradient(100deg,#14324a,#0f7b5f);font-size:18px}
+.hero{background:#ffd24a;border:3px solid #14324a;box-shadow:6px 6px 0 #14324a;text-align:center}
+.hero .emoji,.ikon{font-size:48px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
+.grid section{margin:0;border-top:8px solid #ff7a59}.grid section:nth-child(3n+2){border-color:#0f7b5f}.grid section:nth-child(3n){border-color:#5b6ee1}
+.stat{text-align:center}.stat p{margin:0}.hero+.grid{grid-template-columns:repeat(3,1fr)}.hero+.grid section{padding:10px}
+.lencana{display:inline-block;background:#fff3c4;border:2px solid #e0a800;border-radius:20px;padding:4px 12px;margin:4px 4px 0 0}
+.live{background:#e3f6ef;padding:10px;border-radius:6px;font-weight:bold}
+.tombol:hover,button:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.konfeti{position:fixed;top:-20px;pointer-events:none;animation:jatuh 2.5s linear forwards}
+@keyframes jatuh{to{transform:translateY(105vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.konfeti{display:none}}
+.konfeti{font-size:28px;animation-fill-mode:both}
+.stiker{position:fixed;right:16px;bottom:16px;font-size:80px;pointer-events:none}
+.goyang{animation:goyang .8s ease-in-out infinite alternate}.sedih{animation:sedih 1.2s ease-in-out infinite alternate}
+@keyframes goyang{from{transform:translateY(0) rotate(-15deg)}to{transform:translateY(-30px) rotate(15deg)}}
+@keyframes sedih{from{transform:translateX(-10px) rotate(-8deg)}to{transform:translateX(10px) translateY(8px) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.stiker{animation:none}}
