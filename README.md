@@ -15,10 +15,9 @@ Memberikan pemahaman mengenai dasar pengambilan keputusan bisnis dan membantu pe
 
 ## Cara Pakai
 
-1. Klik **Mainkan** untuk memulai.
-2. Pilih variabel/skenario usaha yang diinginkan, lalu klik **Mainkan**.
-3. Di halaman simulasi, isi **Nama**, **Harga jual**, **Jumlah unit**, dan **Target keuntungan** pada layar yang sama.
-4. Perhatikan informasi **Break Even Point (BEP)** yang sudah tampil sejak awal sebagai panduan—sistem menunjukkan kira-kira berapa unit yang perlu dijual dengan harga yang ditentukan agar mencapai BEP, sekaligus memantau proyeksi keuntungan sesuai input kamu.
+1. Pilih variabel/skenario usaha yang diinginkan, lalu klik **Mainkan** untuk memulai.
+2. Di halaman simulasi, isi **Nama**, **Harga jual**, **Jumlah unit**, dan **Target keuntungan** pada layar.
+3. Perhatikan informasi **Break Even Point (BEP)** yang sudah tampil sejak awal sebagai panduan—sistem menunjukkan kira-kira berapa unit yang perlu dijual dengan harga yang ditentukan agar mencapai BEP, sekaligus memantau proyeksi keuntungan sesuai input kamu.
    
 ## Teknologi yang Digunakan
 - **Runtime:** Node.js
